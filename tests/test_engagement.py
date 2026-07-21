@@ -4,11 +4,11 @@ from scout import engagement
 
 PROFILE = {"handle": "a", "followers": 10_000, "following": 500, "posts": 200}
 CSV = (
-    "handle,avg_likes,avg_comments,posts_sampled,collected_at\n"
-    "@A,300,20,9,2026-07-21\n"
-    "b,100,,6,\n"
-    "broken,нечисло,1,3,\n"
-    ",5,5,5,\n"
+    "handle,likes,comments,collected_at,note\n"
+    "@A,280;300;320,20,2026-07-21,\n"
+    "b,100;100,,,\n"
+    "broken,,1,,\n"
+    ",5;5,5,,\n"
 )
 
 
@@ -43,67 +43,91 @@ def test_summarize_returns_empty_without_data():
     assert engagement.summarize([]) == {}
 
 
-def test_load_manual_parses_and_skips_bad_rows(tmp_path):
+@pytest.mark.parametrize(
+    "cell,expected",
+    [
+        ("535;579;274", [535, 579, 274]),
+        ("535, 579, 274", [535, 579, 274]),
+        ("535 579", [535, 579]),
+        ("", []),
+        ("нечисло;10", [10]),
+        (None, []),
+    ],
+)
+def test_parse_numbers(cell, expected):
+    assert engagement.parse_numbers(cell) == expected
+
+
+def test_load_manual_parses_and_skips_rows_without_likes(tmp_path):
     path = tmp_path / "manual_er.csv"
     path.write_text(CSV, encoding="utf-8")
     measured = engagement.load_manual(path)
     assert set(measured) == {"a", "b"}
-    assert measured["a"]["avg_likes"] == 300
+    assert measured["a"]["likes"] == [280, 300, 320]
     assert measured["a"]["collected_at"] == "2026-07-21"
-    assert measured["b"]["avg_comments"] == 0
+    assert measured["b"]["comments"] == []
 
 
 def test_load_manual_returns_empty_when_missing(tmp_path):
     assert engagement.load_manual(tmp_path / "nope.csv") == {}
 
 
-def test_er_percent():
-    measured = {"avg_likes": 300, "avg_comments": 20}
-    assert engagement.er_percent(measured, 10_000) == 3.2
+def test_er_percent_uses_median_not_mean():
+    """Вирусный пост не должен превращать обычного блогера в звезду."""
+    viral = {"likes": [21, 12_400, 212, 45, 45, 63], "comments": [20]}
+    assert engagement.er_percent(viral, 5_618) == 1.32
+
+
+def test_er_percent_matches_mean_when_no_outlier():
+    steady = {"likes": [280, 300, 320], "comments": [20]}
+    assert engagement.er_percent(steady, 10_000) == 3.2
 
 
 def test_er_percent_without_followers():
-    assert engagement.er_percent({"avg_likes": 1, "avg_comments": 0}, 0) is None
+    assert engagement.er_percent({"likes": [1], "comments": []}, 0) is None
 
 
-def test_attach_adds_proxies_and_measured_er(tmp_path):
+def test_attach_adds_proxies_median_and_mean(tmp_path):
     path = tmp_path / "manual_er.csv"
     path.write_text(CSV, encoding="utf-8")
     result = engagement.attach([PROFILE], path)[0]
     assert result["following_ratio"] == 0.05
     assert result["er_measured"] == pytest.approx(3.2)
-    assert "9 постам" in result["er_source"]
+    assert result["likes_median"] == 300
+    assert result["likes_mean"] == 300
+    assert "3 постам" in result["er_source"]
 
 
 def test_attach_carries_note_as_warning(tmp_path):
     path = tmp_path / "manual_er.csv"
     path.write_text(
-        "handle,avg_likes,avg_comments,posts_sampled,collected_at,note\n"
-        "a,300,20,6,2026-07-21,один вирусный ролик тянет среднее\n",
+        "handle,likes,comments,collected_at,note\n"
+        "a,300;310;290,20,2026-07-21,лайки на одном посте скрыты\n",
         encoding="utf-8",
     )
     result = engagement.attach([PROFILE], path)[0]
-    assert "один вирусный ролик тянет среднее" in result["er_warnings"]
+    assert "лайки на одном посте скрыты" in result["er_warnings"]
 
 
-def test_attach_flags_implausibly_high_er_on_its_own(tmp_path):
-    """Выброс должен ловиться автоматически, даже если человек не оставил пометку."""
+def test_attach_flags_skewed_sample_on_its_own(tmp_path):
+    """Перекос ловится сравнением среднего с медианой, без пометки человека."""
     path = tmp_path / "manual_er.csv"
     path.write_text(
-        "handle,avg_likes,avg_comments,posts_sampled,collected_at,note\n"
-        "a,5000,100,6,2026-07-21,\n",
+        "handle,likes,comments,collected_at,note\n"
+        "a,21;12400;212;45;45;63,20,2026-07-21,\n",
         encoding="utf-8",
     )
     result = engagement.attach([PROFILE], path)[0]
-    assert result["er_measured"] == 51.0
-    assert any("перекошено выбросом" in w for w in result["er_warnings"])
+    assert result["likes_median"] == 54
+    assert result["likes_mean"] == 2131
+    assert any("выборка перекошена" in w for w in result["er_warnings"])
 
 
-def test_attach_leaves_plausible_er_unflagged(tmp_path):
+def test_attach_leaves_steady_sample_unflagged(tmp_path):
     path = tmp_path / "manual_er.csv"
     path.write_text(
-        "handle,avg_likes,avg_comments,posts_sampled,collected_at,note\n"
-        "a,300,20,6,2026-07-21,\n",
+        "handle,likes,comments,collected_at,note\n"
+        "a,300;310;290,20,2026-07-21,\n",
         encoding="utf-8",
     )
     assert "er_warnings" not in engagement.attach([PROFILE], path)[0]

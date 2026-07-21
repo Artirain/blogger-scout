@@ -17,19 +17,20 @@
 """
 
 import csv
+import re
 import statistics
 from pathlib import Path
 
 from . import config
 
 MANUAL_CSV = config.DATA / "manual_er.csv"
-HEADER = ["handle", "avg_likes", "avg_comments", "posts_sampled",
-          "collected_at", "note"]
+HEADER = ["handle", "likes", "comments", "collected_at", "note"]
 
-# Среднее по 6 постам ломается одним вирусным роликом. Такой ER надо не
-# прятать, а помечать: 30% вовлечённости у нано-блогера почти всегда означает
-# выброс в выборке, а не выдающуюся аудиторию.
-SKEW_THRESHOLD = 15.0
+# Один вирусный ролик ломает среднее: у блогера с 5.6K подписчиков шесть постов
+# 21/12400/212/45/45/63 дают среднее 2131 и «ER 37%». Медиана тех же постов -
+# 54. Поэтому ER считается по медиане, а среднее остаётся рядом как индикатор:
+# если оно сильно выше медианы, в выборке выброс, и это видно в отчёте.
+SKEW_RATIO = 2.0
 
 
 def proxy_metrics(profile):
@@ -63,8 +64,20 @@ def summarize(profiles):
     }
 
 
+def parse_numbers(cell):
+    """'535;579;274' или '535, 579, 274' -> [535.0, 579.0, 274.0]"""
+    values = []
+    for chunk in re.split(r"[;,\s]+", (cell or "").strip()):
+        if chunk:
+            try:
+                values.append(float(chunk))
+            except ValueError:
+                continue
+    return values
+
+
 def load_manual(path=None):
-    """Прочитать ER, снятый вручную. Файла нет - это нормально."""
+    """Прочитать замер, снятый вручную. Файла нет - это нормально."""
     path = Path(path or MANUAL_CSV)
     if not path.exists():
         return {}
@@ -72,27 +85,31 @@ def load_manual(path=None):
     with path.open(encoding="utf-8-sig", newline="") as handle:
         for row in csv.DictReader(handle):
             name = (row.get("handle") or "").strip().lstrip("@").lower()
-            if not name:
+            likes = parse_numbers(row.get("likes"))
+            if not name or not likes:
                 continue
-            try:
-                measured[name] = {
-                    "avg_likes": float(row["avg_likes"]),
-                    "avg_comments": float(row.get("avg_comments") or 0),
-                    "posts_sampled": int(row.get("posts_sampled") or 0),
-                    "collected_at": (row.get("collected_at") or "").strip(),
-                    "note": (row.get("note") or "").strip(),
-                }
-            except (KeyError, ValueError):
-                continue
+            measured[name] = {
+                "likes": likes,
+                "comments": parse_numbers(row.get("comments")),
+                "collected_at": (row.get("collected_at") or "").strip(),
+                "note": (row.get("note") or "").strip(),
+            }
     return measured
 
 
 def er_percent(measured, followers):
-    """(лайки + комментарии) / подписчики * 100 - стандартный ER by followers."""
+    """ER by followers, посчитанный по МЕДИАНЕ поста.
+
+    Медиана, а не среднее: в выборке из шести постов один вирусный ролик
+    поднимает среднее на порядок и превращает обычного блогера в звезду.
+    Медиана показывает, как заходит типичный пост, а это и есть то, что
+    интересует бренд перед бартером.
+    """
     if not followers or not measured:
         return None
-    total = measured["avg_likes"] + measured["avg_comments"]
-    return round(total / followers * 100, 2)
+    likes = statistics.median(measured["likes"])
+    comments = statistics.median(measured["comments"]) if measured["comments"] else 0
+    return round((likes + comments) / followers * 100, 2)
 
 
 def attach(candidates, path=None):
@@ -104,20 +121,23 @@ def attach(candidates, path=None):
         hand = candidate["handle"].lower()
         if hand in measured:
             entry = measured[hand]
-            value = er_percent(entry, candidate.get("followers"))
-            record["er_measured"] = value
+            likes = entry["likes"]
+            record["er_measured"] = er_percent(entry, candidate.get("followers"))
+            record["likes_median"] = round(statistics.median(likes))
+            record["likes_mean"] = round(statistics.mean(likes))
             record["er_source"] = (
-                f"снято вручную по {entry['posts_sampled']} постам"
+                f"снято вручную по {len(likes)} постам"
                 + (f", {entry['collected_at']}" if entry["collected_at"] else "")
             )
             warnings = []
             if entry["note"]:
                 warnings.append(entry["note"])
-            if value is not None and value > SKEW_THRESHOLD:
+            median = statistics.median(likes)
+            if median and statistics.mean(likes) / median > SKEW_RATIO:
                 warnings.append(
-                    f"ER {value}% нереалистично высок для этого размера — "
-                    "среднее почти наверняка перекошено выбросом, "
-                    "считать медиану по большей выборке"
+                    f"выборка перекошена: среднее {round(statistics.mean(likes))} "
+                    f"против медианы {round(median)} — в выборке вирусный пост, "
+                    "ER считается по медиане и отражает типичный пост"
                 )
             if warnings:
                 record["er_warnings"] = warnings
