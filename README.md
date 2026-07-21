@@ -72,7 +72,7 @@
 ### Установка
 
 ```bash
-git clone https://github.com/<user>/blogger-scout.git
+git clone https://github.com/Artirain/blogger-scout.git
 cd blogger-scout
 pip install -r requirements.txt
 playwright install chromium
