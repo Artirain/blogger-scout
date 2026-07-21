@@ -161,7 +161,7 @@ def attach(candidates, path=None, bench=None):
             record["likes_median"] = round(statistics.median(likes))
             record["likes_mean"] = round(statistics.mean(likes))
             record["er_source"] = (
-                f"снято вручную по {len(likes)} постам"
+                f"снято человеком по {len(likes)} постам"
                 + (f", {entry['collected_at']}" if entry["collected_at"] else "")
             )
             warnings = []
