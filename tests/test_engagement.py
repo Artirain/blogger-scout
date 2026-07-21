@@ -133,6 +133,82 @@ def test_attach_leaves_steady_sample_unflagged(tmp_path):
     assert "er_warnings" not in engagement.attach([PROFILE], path)[0]
 
 
+BASE_CSV = (
+    "handle,likes,comments,collected_at,note\n"
+    "big,300;400;350,,2026-07-21,\n"
+    "small,400;500;450,,2026-07-21,\n"
+    "hidden,,,2026-07-21,счётчики скрыты\n"
+)
+BASE_PROFILES = [
+    {"handle": "big", "followers": 100_000},
+    {"handle": "small", "followers": 10_000},
+    {"handle": "hidden", "followers": 7_000},
+]
+
+
+def _bench(tmp_path):
+    path = tmp_path / "base_er.csv"
+    path.write_text(BASE_CSV, encoding="utf-8")
+    return engagement.benchmark(BASE_PROFILES, path)
+
+
+def test_benchmark_skips_profiles_without_measured_likes(tmp_path):
+    rows = _bench(tmp_path)
+    assert [r["handle"] for r in rows] == ["big", "small"]
+
+
+def test_benchmark_computes_er_per_profile(tmp_path):
+    rows = {r["handle"]: r for r in _bench(tmp_path)}
+    assert rows["big"]["er"] == 0.35
+    assert rows["small"]["er"] == 4.5
+
+
+def test_nearest_benchmark_matches_by_order_of_magnitude(tmp_path):
+    rows = _bench(tmp_path)
+    assert engagement.nearest_benchmark(80_000, rows)["handle"] == "big"
+    assert engagement.nearest_benchmark(12_000, rows)["handle"] == "small"
+
+
+def test_nearest_benchmark_without_rows():
+    assert engagement.nearest_benchmark(1_000, []) is None
+
+
+def test_attach_calls_candidate_normal_when_it_matches_peer(tmp_path):
+    path = tmp_path / "manual_er.csv"
+    path.write_text(
+        "handle,likes,comments,collected_at,note\n"
+        "a,300;300;300,,2026-07-21,\n",
+        encoding="utf-8",
+    )
+    candidate = {"handle": "a", "followers": 90_000, "following": 100, "posts": 50}
+    result = engagement.attach([candidate], path, bench=_bench(tmp_path))[0]
+    assert result["er_verdict"] == "в норме для своего размера"
+
+
+def test_attach_flags_candidate_far_below_its_peer(tmp_path):
+    path = tmp_path / "manual_er.csv"
+    path.write_text(
+        "handle,likes,comments,collected_at,note\n"
+        "a,50;50;50,,2026-07-21,\n",
+        encoding="utf-8",
+    )
+    candidate = {"handle": "a", "followers": 90_000, "following": 100, "posts": 50}
+    result = engagement.attach([candidate], path, bench=_bench(tmp_path))[0]
+    assert result["er_ratio"] < 0.5
+    assert "СИЛЬНО ниже" in result["er_verdict"]
+
+
+def test_attach_skips_comparison_without_benchmark(tmp_path):
+    path = tmp_path / "manual_er.csv"
+    path.write_text(
+        "handle,likes,comments,collected_at,note\n"
+        "a,300;300;300,,2026-07-21,\n",
+        encoding="utf-8",
+    )
+    candidate = {"handle": "a", "followers": 90_000, "following": 100, "posts": 50}
+    assert "er_verdict" not in engagement.attach([candidate], path)[0]
+
+
 def test_attach_leaves_er_absent_without_manual_data(tmp_path):
     result = engagement.attach([PROFILE], tmp_path / "nope.csv")[0]
     assert "er_measured" not in result

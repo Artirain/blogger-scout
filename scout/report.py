@@ -77,6 +77,14 @@ def results_md(candidates, offers, rejected):
                 f"{candidate.get('likes_mean')}; "
                 f"{candidate.get('er_source', '')}"
             )
+            if candidate.get("er_peer"):
+                peer = candidate["er_peer"]
+                size = f"{peer['followers']:,}".replace(",", " ")
+                lines.append(
+                    f"  - **{candidate['er_verdict']}**: у эталонного "
+                    f"@{peer['handle']} ({size} подписчиков) "
+                    f"ER {peer['er']}%, отношение {candidate['er_ratio']}x"
+                )
             for warning in candidate.get("er_warnings", []):
                 lines.append(f"  - ⚠️ {warning}")
         else:

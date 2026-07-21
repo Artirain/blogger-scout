@@ -67,11 +67,13 @@ def cmd_offers(args):
                  if c.get("verdict") != "reject"][:args.top]
     if not shortlist:
         sys.exit("после скоринга не осталось подходящих кандидатов")
-    shortlist = engagement.attach(shortlist)
+    base = _require(BASE_JSON, "python -m scout base")
+    bench = engagement.benchmark(base["profiles"])
+    shortlist = engagement.attach(shortlist, bench=bench)
     template = engagement.write_template(shortlist)
     measured = sum(1 for c in shortlist if c.get("er_measured") is not None)
     print(f"[er] измерено вручную: {measured}/{len(shortlist)}; "
-          f"заготовка для замера: {template}")
+          f"эталонных профилей с ER: {len(bench)}; заготовка: {template}")
     offers = offer.write_all(shortlist, engine=args.engine)
     report.save_json(OFFERS_JSON, offers)
     rejected = data["rejected"] + [c for c in data["scored"]

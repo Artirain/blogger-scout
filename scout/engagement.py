@@ -17,6 +17,7 @@
 """
 
 import csv
+import math
 import re
 import statistics
 from pathlib import Path
@@ -24,6 +25,7 @@ from pathlib import Path
 from . import config
 
 MANUAL_CSV = config.DATA / "manual_er.csv"
+BASE_CSV = config.DATA / "base_er.csv"
 HEADER = ["handle", "likes", "comments", "collected_at", "note"]
 
 # Один вирусный ролик ломает среднее: у блогера с 5.6K подписчиков шесть постов
@@ -112,9 +114,42 @@ def er_percent(measured, followers):
     return round((likes + comments) / followers * 100, 2)
 
 
-def attach(candidates, path=None):
-    """Приклеить к кандидатам прокси-метрики и, если есть, измеренный ER."""
+def benchmark(profiles, path=None):
+    """ER эталонной базы: замер по выборке профилей, с которыми бренд уже работает.
+
+    Нужен потому, что абсолютный ER ничего не значит без размера аккаунта.
+    По этой базе: 4.2% при 11K подписчиков и 0.24% при 147K — разница в
+    17 раз, и это норма, а не аномалия. Сравнивать кандидата надо с эталоном
+    его весовой категории.
+    """
+    measured = load_manual(path or BASE_CSV)
+    by_handle = {p["handle"].lower(): p for p in profiles}
+    rows = []
+    for handle, entry in measured.items():
+        profile = by_handle.get(handle)
+        if not profile or not profile.get("followers"):
+            continue
+        rows.append({
+            "handle": profile["handle"],
+            "followers": profile["followers"],
+            "likes_median": round(statistics.median(entry["likes"])),
+            "er": er_percent(entry, profile["followers"]),
+        })
+    return sorted(rows, key=lambda r: -r["followers"])
+
+
+def nearest_benchmark(followers, rows):
+    """Эталонный профиль, ближайший по размеру. Близость по порядку величины:
+    аккаунт на 72K сравнивается с 49K, а не с 11K."""
+    if not followers or not rows:
+        return None
+    return min(rows, key=lambda r: abs(math.log10(r["followers"] / followers)))
+
+
+def attach(candidates, path=None, bench=None):
+    """Приклеить к кандидатам прокси-метрики, измеренный ER и сравнение с эталоном."""
     measured = load_manual(path)
+    bench = bench or []
     enriched = []
     for candidate in candidates:
         record = {**candidate, **proxy_metrics(candidate)}
@@ -139,6 +174,18 @@ def attach(candidates, path=None):
                     f"против медианы {round(median)} — в выборке вирусный пост, "
                     "ER считается по медиане и отражает типичный пост"
                 )
+            peer = nearest_benchmark(candidate.get("followers"), bench)
+            if peer and peer["er"] and record["er_measured"] is not None:
+                ratio = record["er_measured"] / peer["er"]
+                record["er_peer"] = peer
+                record["er_ratio"] = round(ratio, 2)
+                if ratio >= 0.8:
+                    verdict = "в норме для своего размера"
+                elif ratio >= 0.5:
+                    verdict = "ниже нормы для своего размера"
+                else:
+                    verdict = "СИЛЬНО ниже нормы для своего размера"
+                record["er_verdict"] = verdict
             if warnings:
                 record["er_warnings"] = warnings
         enriched.append(record)
