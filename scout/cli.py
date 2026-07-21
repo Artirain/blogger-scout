@@ -2,7 +2,8 @@ import argparse
 import json
 import sys
 
-from . import config, discover, instagram, offer, portrait, report, sheets
+from . import (config, discover, engagement, instagram, offer, portrait,
+               report, sheets)
 
 BASE_JSON = config.OUT / "base_profiles.json"
 PORTRAIT_JSON = config.OUT / "portrait.json"
@@ -66,6 +67,11 @@ def cmd_offers(args):
                  if c.get("verdict") != "reject"][:args.top]
     if not shortlist:
         sys.exit("после скоринга не осталось подходящих кандидатов")
+    shortlist = engagement.attach(shortlist)
+    template = engagement.write_template(shortlist)
+    measured = sum(1 for c in shortlist if c.get("er_measured") is not None)
+    print(f"[er] измерено вручную: {measured}/{len(shortlist)}; "
+          f"заготовка для замера: {template}")
     offers = offer.write_all(shortlist, engine=args.engine)
     report.save_json(OFFERS_JSON, offers)
     rejected = data["rejected"] + [c for c in data["scored"]

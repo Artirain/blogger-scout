@@ -1,6 +1,6 @@
 import statistics
 
-from . import llm
+from . import engagement, llm
 
 
 def compute_stats(profiles):
@@ -27,6 +27,7 @@ def compute_stats(profiles):
         "macro_share": round(
             sum(1 for f in followers if f >= 100_000) / len(followers), 2
         ),
+        **engagement.summarize(profiles),
     }
 
 
@@ -42,8 +43,12 @@ def format_stats(stats):
         "nano_share": "доля нано (<10K)",
         "micro_share": "доля микро (10-100K)",
         "macro_share": "доля макро (100K+)",
+        "following_ratio_median": "подписок к подписчикам: медиана (прокси, не ER)",
+        "following_ratio_max": "подписок к подписчикам: максимум",
+        "followers_per_post_median": "подписчиков на пост: медиана",
+        "suspicious_ratio_count": "профилей с долей подписок выше 0.5",
     }
-    return "\n".join(f"- {labels[k]}: {v}" for k, v in stats.items())
+    return "\n".join(f"- {labels.get(k, k)}: {v}" for k, v in stats.items())
 
 
 def format_profiles(profiles):

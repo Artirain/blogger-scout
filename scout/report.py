@@ -44,6 +44,9 @@ def portrait_md(portrait):
     if portrait.get("metrics_reading"):
         lines += ["", "## Как читать разброс по подписчикам", "",
                   portrait["metrics_reading"]]
+    if portrait.get("engagement_reading"):
+        lines += ["", "## Вовлечённость", "",
+                  portrait["engagement_reading"]]
     return "\n".join(lines) + "\n"
 
 
@@ -67,6 +70,16 @@ def results_md(candidates, offers, rejected):
             f"{candidate.get('confidence', '?')})",
             f"- **Почему подходит:** {candidate.get('why', '')}",
         ]
+        if candidate.get("er_measured") is not None:
+            lines.append(f"- **ER:** {candidate['er_measured']}% "
+                         f"({candidate.get('er_source', '')})")
+        else:
+            lines.append(
+                "- **ER:** не измерен. Без авторизации Instagram лайки и "
+                "просмотры не отдаёт; прокси-сигналы — подписок к "
+                f"подписчикам {candidate.get('following_ratio', '?')}, "
+                f"подписчиков на пост {candidate.get('followers_per_post', '?')}"
+            )
         if candidate.get("matched_markers"):
             lines.append("- **Совпало с портретом:** "
                          + ", ".join(candidate["matched_markers"]))
