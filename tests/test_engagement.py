@@ -75,6 +75,40 @@ def test_attach_adds_proxies_and_measured_er(tmp_path):
     assert "9 постам" in result["er_source"]
 
 
+def test_attach_carries_note_as_warning(tmp_path):
+    path = tmp_path / "manual_er.csv"
+    path.write_text(
+        "handle,avg_likes,avg_comments,posts_sampled,collected_at,note\n"
+        "a,300,20,6,2026-07-21,один вирусный ролик тянет среднее\n",
+        encoding="utf-8",
+    )
+    result = engagement.attach([PROFILE], path)[0]
+    assert "один вирусный ролик тянет среднее" in result["er_warnings"]
+
+
+def test_attach_flags_implausibly_high_er_on_its_own(tmp_path):
+    """Выброс должен ловиться автоматически, даже если человек не оставил пометку."""
+    path = tmp_path / "manual_er.csv"
+    path.write_text(
+        "handle,avg_likes,avg_comments,posts_sampled,collected_at,note\n"
+        "a,5000,100,6,2026-07-21,\n",
+        encoding="utf-8",
+    )
+    result = engagement.attach([PROFILE], path)[0]
+    assert result["er_measured"] == 51.0
+    assert any("перекошено выбросом" in w for w in result["er_warnings"])
+
+
+def test_attach_leaves_plausible_er_unflagged(tmp_path):
+    path = tmp_path / "manual_er.csv"
+    path.write_text(
+        "handle,avg_likes,avg_comments,posts_sampled,collected_at,note\n"
+        "a,300,20,6,2026-07-21,\n",
+        encoding="utf-8",
+    )
+    assert "er_warnings" not in engagement.attach([PROFILE], path)[0]
+
+
 def test_attach_leaves_er_absent_without_manual_data(tmp_path):
     result = engagement.attach([PROFILE], tmp_path / "nope.csv")[0]
     assert "er_measured" not in result

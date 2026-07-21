@@ -73,6 +73,8 @@ def results_md(candidates, offers, rejected):
         if candidate.get("er_measured") is not None:
             lines.append(f"- **ER:** {candidate['er_measured']}% "
                          f"({candidate.get('er_source', '')})")
+            for warning in candidate.get("er_warnings", []):
+                lines.append(f"  - ⚠️ {warning}")
         else:
             lines.append(
                 "- **ER:** не измерен. Без авторизации Instagram лайки и "

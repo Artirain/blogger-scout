@@ -23,7 +23,13 @@ from pathlib import Path
 from . import config
 
 MANUAL_CSV = config.DATA / "manual_er.csv"
-HEADER = ["handle", "avg_likes", "avg_comments", "posts_sampled", "collected_at"]
+HEADER = ["handle", "avg_likes", "avg_comments", "posts_sampled",
+          "collected_at", "note"]
+
+# Среднее по 6 постам ломается одним вирусным роликом. Такой ER надо не
+# прятать, а помечать: 30% вовлечённости у нано-блогера почти всегда означает
+# выброс в выборке, а не выдающуюся аудиторию.
+SKEW_THRESHOLD = 15.0
 
 
 def proxy_metrics(profile):
@@ -74,6 +80,7 @@ def load_manual(path=None):
                     "avg_comments": float(row.get("avg_comments") or 0),
                     "posts_sampled": int(row.get("posts_sampled") or 0),
                     "collected_at": (row.get("collected_at") or "").strip(),
+                    "note": (row.get("note") or "").strip(),
                 }
             except (KeyError, ValueError):
                 continue
@@ -96,13 +103,24 @@ def attach(candidates, path=None):
         record = {**candidate, **proxy_metrics(candidate)}
         hand = candidate["handle"].lower()
         if hand in measured:
-            record["er_measured"] = er_percent(measured[hand],
-                                               candidate.get("followers"))
+            entry = measured[hand]
+            value = er_percent(entry, candidate.get("followers"))
+            record["er_measured"] = value
             record["er_source"] = (
-                f"снято вручную по {measured[hand]['posts_sampled']} постам"
-                + (f", {measured[hand]['collected_at']}"
-                   if measured[hand]["collected_at"] else "")
+                f"снято вручную по {entry['posts_sampled']} постам"
+                + (f", {entry['collected_at']}" if entry["collected_at"] else "")
             )
+            warnings = []
+            if entry["note"]:
+                warnings.append(entry["note"])
+            if value is not None and value > SKEW_THRESHOLD:
+                warnings.append(
+                    f"ER {value}% нереалистично высок для этого размера — "
+                    "среднее почти наверняка перекошено выбросом, "
+                    "считать медиану по большей выборке"
+                )
+            if warnings:
+                record["er_warnings"] = warnings
         enriched.append(record)
     return enriched
 
