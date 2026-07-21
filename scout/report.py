@@ -1,0 +1,119 @@
+import json
+
+
+def portrait_md(portrait):
+    stats = portrait.get("stats", {})
+    lines = [
+        "# Портрет идеального блогера",
+        "",
+        "Собран автоматически по базе бренда. Числа посчитаны в коде,",
+        "формулировки — LLM поверх этих чисел.",
+        "",
+        "## Одним абзацем",
+        "",
+        portrait.get("summary", ""),
+        "",
+        "## Цифры базы",
+        "",
+        "| метрика | значение |",
+        "| --- | --- |",
+    ]
+    for key, value in stats.items():
+        lines.append(f"| {key} | {value} |")
+
+    sections = [
+        ("Позиционирование", "positioning"),
+        ("Темы контента", "topics"),
+        ("Тон", "tone"),
+        ("Признаки кандидата", "markers"),
+        ("Анти-признаки", "anti_markers"),
+        ("Чего в данных не хватает", "data_gaps"),
+        ("Поисковые запросы", "search_queries"),
+    ]
+    for title, key in sections:
+        items = portrait.get(key) or []
+        if not items:
+            continue
+        lines += ["", f"## {title}", ""]
+        lines += [f"- {item}" for item in items]
+
+    audience = portrait.get("audience") or {}
+    if audience:
+        lines += ["", "## Аудитория", ""]
+        lines += [f"- **{k}**: {v}" for k, v in audience.items()]
+    if portrait.get("metrics_reading"):
+        lines += ["", "## Как читать разброс по подписчикам", "",
+                  portrait["metrics_reading"]]
+    return "\n".join(lines) + "\n"
+
+
+def results_md(candidates, offers, rejected):
+    by_handle = {o["handle"].lower(): o for o in offers}
+    lines = [
+        "# Найденные блогеры и офферы",
+        "",
+        "Каждый профиль ниже был открыт реально — метрики сняты с живой",
+        "страницы, а не сгенерированы. Ссылки кликабельны.",
+        "",
+    ]
+    for index, candidate in enumerate(candidates, 1):
+        lines += [
+            f"## {index}. [@{candidate['handle']}]({candidate['url']})",
+            "",
+            f"- **Подписчиков:** {candidate['followers']:,}".replace(",", " "),
+            f"- **Постов:** {candidate['posts']}",
+            f"- **Оценка соответствия:** {candidate.get('score', '?')}/100 "
+            f"({candidate.get('verdict', '?')}, уверенность "
+            f"{candidate.get('confidence', '?')})",
+            f"- **Почему подходит:** {candidate.get('why', '')}",
+        ]
+        if candidate.get("matched_markers"):
+            lines.append("- **Совпало с портретом:** "
+                         + ", ".join(candidate["matched_markers"]))
+        if candidate.get("red_flags"):
+            lines.append("- **Настораживает:** "
+                         + ", ".join(candidate["red_flags"]))
+        bio = (candidate.get("bio") or "").strip()
+        if bio:
+            quoted = "\n".join("> " + line for line in bio.splitlines())
+            lines += ["", "**Bio с профиля:**", "", quoted]
+        offer = by_handle.get(candidate["handle"].lower())
+        if offer:
+            lines += [
+                "",
+                f"**Оффер** (зацепка: {offer.get('hook', '')}; "
+                f"обращение: {offer.get('tone_choice', '')})",
+                "",
+                "```",
+                offer.get("message", ""),
+                "```",
+            ]
+            if offer.get("assumptions"):
+                lines.append("Предположения: "
+                             + "; ".join(offer["assumptions"]))
+            if offer.get("problems"):
+                lines.append("**Автопроверка нашла нарушения правил:** "
+                             + "; ".join(offer["problems"])
+                             + " — оффер нужно вычитать вручную.")
+        lines.append("")
+
+    if rejected:
+        lines += ["---", "", "## Кого отбраковали", "",
+                  "Фильтр, который всё пропускает, — это не фильтр. Здесь "
+                  "видно, кого инструмент выкинул и на каком основании.", "",
+                  "| профиль | оценка | причина |", "| --- | --- | --- |"]
+        for item in rejected:
+            # Order matters: a hard filter (dead link, size) explains the
+            # rejection better than the LLM's later opinion about fit.
+            reason = (item.get("reject") or item.get("reason")
+                      or item.get("why") or "не прошёл скоринг")
+            score = item.get("score")
+            score = f"{score}/100" if score is not None else "-"
+            lines.append(f"| @{item['handle']} | {score} | {reason} |")
+    return "\n".join(lines) + "\n"
+
+
+def save_json(path, payload):
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )

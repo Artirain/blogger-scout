@@ -1,0 +1,378 @@
+{
+  "scored": [
+    {
+      "handle": "kris.swn",
+      "url": "https://www.instagram.com/kris.swn/",
+      "name": "KRISTINA | influencer | обзоры & life | ugc",
+      "bio": "Обзоры / распаковки / lifestyle / дом\n💌 про уход за собой, обзоры покупок, мест, ресторанов и материнство \n   \nСотрудничество - direct 🤍\n📍Москва",
+      "followers": 14000,
+      "following": 93,
+      "posts": 126,
+      "following_ratio": 0.0066,
+      "available": true,
+      "score": 96,
+      "verdict": "fit",
+      "why": "Почти идеальное совпадение: «influencer», «обзоры & life», «ugc», «распаковки», «lifestyle», «уход за собой», «материнство» и «Сотрудничество - direct». Есть и темы, и личный lifestyle, и коммерческий сигнал.",
+      "matched_markers": [
+        "influencer",
+        "UGC",
+        "обзоры",
+        "распаковки",
+        "lifestyle",
+        "уход за собой",
+        "материнство",
+        "сотрудничество в direct",
+        "Москва"
+      ],
+      "red_flags": [],
+      "confidence": "high"
+    },
+    {
+      "handle": "elizabethpetrrova",
+      "url": "https://www.instagram.com/elizabethpetrrova/",
+      "name": "обзоры wb | UGC | life&style",
+      "bio": "Стильные образы и обзоры каждый день\nUGC-контент для брендов \nВсе ссылки и другие полезности в тг🤍↓",
+      "followers": 4905,
+      "following": 233,
+      "posts": 559,
+      "following_ratio": 0.0475,
+      "available": true,
+      "score": 91,
+      "verdict": "fit",
+      "why": "Очень сильное совпадение: «обзоры wb», «UGC», «life&style», «Стильные образы и обзоры каждый день», «UGC-контент для брендов». Профиль прямо попадает в shopping, style и брендовый UGC.",
+      "matched_markers": [
+        "обзоры WB",
+        "UGC",
+        "life&style",
+        "стильные образы",
+        "ежедневные обзоры",
+        "UGC-контент для брендов"
+      ],
+      "red_flags": [],
+      "confidence": "high"
+    },
+    {
+      "handle": "gayana_28",
+      "url": "https://www.instagram.com/gayana_28/",
+      "name": "influencer | lifestyle | fashion & travel lover",
+      "bio": "“о том, что чувствую в простых моментах”\n• любовь, путешествия, стиль, лайфстайл\n• fashion & beauty рекомендации\n• обзоры и распаковки",
+      "followers": 5618,
+      "following": 970,
+      "posts": 795,
+      "following_ratio": 0.1727,
+      "available": true,
+      "score": 90,
+      "verdict": "fit",
+      "why": "Сильное совпадение: «influencer», «lifestyle», «fashion & travel lover», «стиль», «лайфстайл», «fashion & beauty рекомендации», «обзоры и распаковки». Travel вторичен и не мешает, потому что fashion/beauty/reviews явно присутствуют.",
+      "matched_markers": [
+        "influencer",
+        "lifestyle",
+        "fashion",
+        "beauty рекомендации",
+        "стиль",
+        "обзоры",
+        "распаковки",
+        "личный блог"
+      ],
+      "red_flags": [
+        "нет явного коммерческого контакта в bio"
+      ],
+      "confidence": "high"
+    },
+    {
+      "handle": "ukktamova.z",
+      "url": "https://www.instagram.com/ukktamova.z/",
+      "name": "Life • Beauty • Fashion • Obzor • Unpacking📸🎁",
+      "bio": "💖Жена & Мама  \n📍Сиз кидирган локатсиялар\nTop Reels  5M+🚀\nРеклама: Директ📥",
+      "followers": 72000,
+      "following": 1466,
+      "posts": 172,
+      "following_ratio": 0.0204,
+      "available": true,
+      "score": 89,
+      "verdict": "fit",
+      "why": "Сильное тематическое совпадение: «Life», «Beauty», «Fashion», «Obzor», «Unpacking», плюс «Жена & Мама» и «Реклама: Директ». Подходит по формату, хотя часть bio не на русском и контекст гео/аудитории менее ясен.",
+      "matched_markers": [
+        "life",
+        "beauty",
+        "fashion",
+        "obzor",
+        "unpacking",
+        "мама",
+        "реклама в direct",
+        "макро/верхний микро-сегмент"
+      ],
+      "red_flags": [
+        "часть bio на другом языке, география и русскоязычность аудитории неясны"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "handle": "yulechkadi",
+      "url": "https://www.instagram.com/yulechkadi/",
+      "name": "UGC-креатор | ОБЗОРЫ | WILDBERRIES",
+      "bio": "🌿 Юлия| Создаю видео для маркетплейсов и Ваших соц.сетей\n🌿 Обзоры и распаковки покупок в REELS\n📍 Краснодар",
+      "followers": 77000,
+      "following": 839,
+      "posts": 1593,
+      "following_ratio": 0.0109,
+      "available": true,
+      "score": 88,
+      "verdict": "fit",
+      "why": "Сильное совпадение: в имени и bio прямо есть «UGC-креатор», «ОБЗОРЫ», «WILDBERRIES», «Обзоры и распаковки покупок в REELS». Немного не хватает явного fashion/beauty/lifestyle-позиционирования, но shopping/UGC-ядро очень близко к портрету.",
+      "matched_markers": [
+        "UGC-креатор",
+        "обзоры",
+        "распаковки",
+        "WILDBERRIES",
+        "покупки в REELS",
+        "микро-сегмент"
+      ],
+      "red_flags": [],
+      "confidence": "high"
+    },
+    {
+      "handle": "ayshesenli_",
+      "url": "https://www.instagram.com/ayshesenli_/",
+      "name": "Aysel.Hesenli",
+      "bio": "Lifestyle•Makeup•Skincare•Outfit✨Ugc/creator \nPR & Collab: DM💌",
+      "followers": 13000,
+      "following": 615,
+      "posts": 85,
+      "following_ratio": 0.0473,
+      "available": true,
+      "score": 88,
+      "verdict": "fit",
+      "why": "Краткое, но точное совпадение: «Lifestyle», «Makeup», «Skincare», «Outfit», «Ugc/creator», «PR & Collab: DM». Есть beauty/fashion/lifestyle и явная открытость к сотрудничеству.",
+      "matched_markers": [
+        "lifestyle",
+        "makeup",
+        "skincare",
+        "outfit",
+        "UGC creator",
+        "PR & collab DM",
+        "микро-сегмент"
+      ],
+      "red_flags": [
+        "bio очень краткое, нет явного упоминания обзоров или распаковок"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "handle": "life.zkh",
+      "url": "https://www.instagram.com/life.zkh/",
+      "name": "Земфира | UGC | Lifestyle ⚲ Уфа",
+      "bio": "Худею на -20 кг\nМатеринство — не повод забыть о себе 🤍\nОбзоры покупок • распаковки • полезные находки",
+      "followers": 5308,
+      "following": 151,
+      "posts": 75,
+      "following_ratio": 0.0284,
+      "available": true,
+      "score": 82,
+      "verdict": "fit",
+      "why": "Хорошее совпадение по формату: «UGC», «Lifestyle», «Материнство», «Обзоры покупок», «распаковки», «полезные находки». Минус в том, что нет явного коммерческого контакта и fashion/beauty выражены слабее.",
+      "matched_markers": [
+        "UGC",
+        "lifestyle",
+        "материнство",
+        "обзоры покупок",
+        "распаковки",
+        "полезные находки"
+      ],
+      "red_flags": [
+        "нет явного сигнала о сотрудничестве"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "handle": "kseendriya",
+      "url": "https://www.instagram.com/kseendriya/",
+      "name": "KSENIYA • MODEL • UGC | обзоры покупок",
+      "bio": "Снимаю обзоры, которым доверяют🩷\nfinished @allmodels_brest\nBelarus/Brest📍\nсотрудничество/сьемки • direct/@ksendriya_pr/tg👇🏻",
+      "followers": 1790,
+      "following": 235,
+      "posts": 58,
+      "following_ratio": 0.1313,
+      "available": true,
+      "score": 74,
+      "verdict": "maybe",
+      "why": "Есть нужные признаки: «MODEL», «UGC», «обзоры покупок», «сотрудничество/сьемки», но профиль меньше и беднее по данным, чем ядро портрета. Lifestyle/beauty/fashion-подача кроме model/UGC не раскрыта.",
+      "matched_markers": [
+        "model",
+        "UGC",
+        "обзоры покупок",
+        "сотрудничество в direct"
+      ],
+      "red_flags": [
+        "очень маленькая аудитория относительно базы",
+        "мало постов",
+        "мало данных о lifestyle/fashion/beauty-контенте"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "handle": "wbnutaya_ya",
+      "url": "https://www.instagram.com/wbnutaya_ya/",
+      "name": "ОБЗОРЫ ПОКУПОК WILDBERRIES OZON •UGC CREATOR",
+      "bio": "Анастасия👋🏻\nДелюсь своими покупками \nХудею и мечтаю о даче\nсотрудничество в директ",
+      "followers": 2873,
+      "following": 66,
+      "posts": 27,
+      "following_ratio": 0.023,
+      "available": true,
+      "score": 72,
+      "verdict": "maybe",
+      "why": "Тематика близкая: «ОБЗОРЫ ПОКУПОК WILDBERRIES OZON», «UGC CREATOR», «Делюсь своими покупками», «сотрудничество в директ». Но 27 постов и слабая раскрытость fashion/beauty/lifestyle снижают надежность оценки.",
+      "matched_markers": [
+        "обзоры покупок",
+        "WILDBERRIES",
+        "OZON",
+        "UGC creator",
+        "покупки",
+        "сотрудничество в direct"
+      ],
+      "red_flags": [
+        "очень мало постов",
+        "аудитория ниже ядра базы",
+        "fashion/beauty/lifestyle почти не раскрыты"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "handle": "biyaslanova.life",
+      "url": "https://www.instagram.com/biyaslanova.life/",
+      "name": "𝒵𝒶𝑔𝓇𝒶 | life | beauty | unpacking | 🪽",
+      "bio": "• Makhachkala 📍\n• сотрудничество в direct 📬",
+      "followers": 15000,
+      "following": 785,
+      "posts": 4,
+      "following_ratio": 0.0523,
+      "available": true,
+      "score": 59,
+      "verdict": "maybe",
+      "why": "В имени есть близкие маркеры «life», «beauty», «unpacking» и в bio есть «сотрудничество в direct». Но всего 4 поста и почти пустое bio, поэтому надежно сопоставить с портретом нельзя.",
+      "matched_markers": [
+        "life",
+        "beauty",
+        "unpacking",
+        "сотрудничество в direct"
+      ],
+      "red_flags": [
+        "всего 4 поста",
+        "bio почти не раскрывает контент",
+        "нет явных обзоров покупок, fashion или UGC"
+      ],
+      "confidence": "low"
+    },
+    {
+      "handle": "unpackingalife",
+      "url": "https://www.instagram.com/unpackingalife/",
+      "name": "Unpacking A Life",
+      "bio": "Finally. 🧳 💪💕✨ You are safe here.",
+      "followers": 68000,
+      "following": 1147,
+      "posts": 1657,
+      "following_ratio": 0.0169,
+      "available": true,
+      "score": 34,
+      "verdict": "reject",
+      "why": "Несмотря на слово «Unpacking» в имени, bio «Finally. You are safe here» не дает связи с обзорами покупок, fashion, beauty, UGC или сотрудничеством. По правилам нельзя додумывать тематику по названию аккаунта.",
+      "matched_markers": [
+        "в имени есть unpacking"
+      ],
+      "red_flags": [
+        "bio почти неинформативное",
+        "нет явного lifestyle/beauty/fashion/UGC",
+        "нет коммерческого контакта",
+        "нет признаков обзоров покупок"
+      ],
+      "confidence": "high"
+    },
+    {
+      "handle": "janita_stf",
+      "url": "https://www.instagram.com/janita_stf/",
+      "name": "𝐉𝐀𝐍𝐈𝐓𝐀 𝐒𝐓𝐄𝐅𝐀𝐍𝐈  ⠀ ⠀ ⠀ ⠀ ⠀ ⠀ ⠀ ⠀⠀ ⠀ ⠀ ⠀ Китай | Выкуп | Обучение",
+      "bio": "Мой опыт станет твоим доходом💸\n⠀\nВыкупаю товары из Китая и обучаю этому🇨🇳\nУспешно сократила затраты клиентов на 70%\n⠀\nРеклама/сотрудничество Direct 📩",
+      "followers": 11000,
+      "following": 796,
+      "posts": 114,
+      "following_ratio": 0.0724,
+      "available": true,
+      "score": 28,
+      "verdict": "reject",
+      "why": "Это скорее выкуп/обучение и коммерческая услуга: «Китай | Выкуп | Обучение», «Выкупаю товары из Китая и обучаю этому». Есть сотрудничество, но профиль не выглядит как fashion/beauty/lifestyle-блогер с личными обзорами.",
+      "matched_markers": [
+        "есть реклама/сотрудничество direct"
+      ],
+      "red_flags": [
+        "реселлер/выкуп товаров",
+        "обучающий экспертный профиль",
+        "нет fashion/beauty/lifestyle-подачи",
+        "нет личных обзоров, распаковок или образов"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "rejected": [
+    {
+      "handle": "kmsv.alena",
+      "url": "https://www.instagram.com/kmsv.alena/",
+      "name": "Алёна | UGC • Обзоры • Мама",
+      "bio": "🤍 Материнство без идеальной картинки\n🛍️ Честные обзоры покупок и находки\n📸 UGC Creator | Сотрудничество в директ",
+      "followers": 43,
+      "following": 5,
+      "posts": 6,
+      "following_ratio": 0.1163,
+      "available": true,
+      "reject": "followers out of range 1246-954000"
+    },
+    {
+      "handle": "ugc_anenka",
+      "url": "https://www.instagram.com/ugc_anenka/",
+      "name": "Anenka| lifestyle | обзоры | UGC",
+      "bio": "🎥Снимаю нативные видео для брендов\n🫧🎀Реальная жизнь & Красота\n📍Москва\n💌 сотрудничество - avgavrina@gmail.com\nТг - Anen_ka",
+      "followers": 238,
+      "following": 227,
+      "posts": 304,
+      "following_ratio": 0.9538,
+      "available": true,
+      "reject": "followers out of range 1246-954000"
+    },
+    {
+      "handle": "aishaa_family",
+      "url": "https://www.instagram.com/aishaa_family/",
+      "name": "UGC • Lifestyle • Обзоры • Стерлитамак",
+      "bio": "Лиана и Аиша \nздесь: \n☼  про красивое и стильное детство\n✎ открыты к сотрудничеству",
+      "followers": 1057,
+      "following": 481,
+      "posts": 411,
+      "following_ratio": 0.4551,
+      "available": true,
+      "reject": "followers out of range 1246-954000"
+    },
+    {
+      "handle": "magaramova_blog",
+      "url": "https://www.instagram.com/magaramova_blog/",
+      "name": "unpacking • beauty • life",
+      "bio": "Bike\nunpacking | aesthetic | reviews\nПо сотрудничеству — в Direct💌",
+      "followers": 336,
+      "following": 490,
+      "posts": 32,
+      "following_ratio": 1.4583,
+      "available": true,
+      "reject": "followers out of range 1246-954000"
+    },
+    {
+      "handle": "ismabeuaty01",
+      "url": "https://www.instagram.com/ismabeuaty01/",
+      "name": "life|beauty|unpacking",
+      "bio": "📍Россия → Баку ✈️ \n-Живу моментом, ищу вдохновение и новые вкусы \n-Семья, малыш и будни невестки",
+      "followers": 33,
+      "following": 26,
+      "posts": 6,
+      "following_ratio": 0.7879,
+      "available": true,
+      "reject": "followers out of range 1246-954000"
+    }
+  ]
+}

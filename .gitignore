@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Client data: the source blogger base is the company's commercial data
+# and contains real people's profiles. Never committed.
+data/cache/
+data/out/base_*.json
+data/out/*.raw.json
