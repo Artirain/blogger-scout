@@ -72,9 +72,9 @@ def results_md(candidates, offers, rejected):
         ]
         if candidate.get("er_measured") is not None:
             lines.append(
-                f"- **ER:** {candidate['er_measured']}% — по медиане поста "
-                f"({candidate.get('likes_median')} лайков, среднее "
-                f"{candidate.get('likes_mean')}); "
+                f"- **ER:** {candidate['er_measured']}% — по медиане поста: "
+                f"{candidate.get('likes_median')} лайков против среднего "
+                f"{candidate.get('likes_mean')}; "
                 f"{candidate.get('er_source', '')}"
             )
             for warning in candidate.get("er_warnings", []):
