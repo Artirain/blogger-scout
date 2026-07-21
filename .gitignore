@@ -9,3 +9,7 @@ __pycache__/
 data/cache/
 data/out/base_*.json
 data/out/*.raw.json
+
+# Raw screenshots before redaction: they contain customer names and phone
+# numbers. Only the redacted versions are committed.
+docs/img/*-raw.png
